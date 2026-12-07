@@ -18,7 +18,7 @@ function MeetupDetailsPage(props: any) {
 
 export async function getStaticPaths() {
   const client = await MongoClient.connect(
-    "mongodb+srv://nextjs-2022:REDACTED_PASSWORD@cluster0.bmmne.mongodb.net/?retryWrites=true&w=majority"
+    process.env.MONGODB_URI as string
   );
   const db = client.db();
 
@@ -46,7 +46,7 @@ export async function getStaticProps(context: any) {
   const meetupID = context.params.meetUpId;
 
   const client = await MongoClient.connect(
-    "mongodb+srv://nextjs-2022:REDACTED_PASSWORD@cluster0.bmmne.mongodb.net/?retryWrites=true&w=majority"
+    process.env.MONGODB_URI as string
   );
   const db = client.db();
 

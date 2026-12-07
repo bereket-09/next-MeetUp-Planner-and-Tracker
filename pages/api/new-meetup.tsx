@@ -8,7 +8,7 @@ async function handler(req: any, res: any) {
     const data = req.body;
 
     const client = await MongoClient.connect(
-      "mongodb+srv://nextjs-2022:REDACTED_PASSWORD@cluster0.bmmne.mongodb.net/?retryWrites=true&w=majority"
+      process.env.MONGODB_URI as string
     );
 
     const db = client.db();

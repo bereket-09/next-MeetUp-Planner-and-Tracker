@@ -31,7 +31,7 @@ Then:
 
 ```bash
 npm install
-# set your MongoDB URI in the files listed in .env.example
+cp .env.example .env.local   # set MONGODB_URI
 npm run dev        # http://localhost:3000
 ```
 
